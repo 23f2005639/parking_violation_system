@@ -1,0 +1,20 @@
+# Virtual environments
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+
+# Node dependencies and build folders
+node_modules/
+dist/
+build/
+.npm
+*.log
+
+# IDE files
+.idea/
+.vscode/
+
+# Large Datasets and binaries
+*.csv
