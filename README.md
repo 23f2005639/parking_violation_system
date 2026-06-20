@@ -4,6 +4,16 @@ Bengaluru Parking Intelligence Platform (BPIP) is a smart spatial-temporal forec
 
 ---
 
+## Model Performance & Validation Results
+
+The Spatio-Temporal PyTorch model was evaluated on validation data splits and achieved the following metrics:
+- **Best Validation RMSE:** 2.8316
+- **Validation MAE:** 1.5892
+- **Training Poisson Loss:** -0.4641 (at optimal Epoch 06)
+- **Optimal Checkpoint:** Epoch 06 (restored after early stopping triggered at Epoch 09)
+
+---
+
 ## 1. System Architecture
 
 The application is structured as a decoupled full-stack system:
