@@ -31,7 +31,7 @@ function App() {
   const [loading, setLoading] = useState(false)
 
   // Map filters
-  const [minImpact, setMinImpact] = useState(1.5)
+  const [minImpact, setMinImpact] = useState(0.5)
   const [maxRenderCount, setMaxRenderCount] = useState(250)
 
   // Tab state and toast state
@@ -100,8 +100,8 @@ function App() {
       const areaName = getBengaluruArea(item.lat, item.lng);
       const unitName = `Towing Patrol ${(index + 1).toString().padStart(2, '0')}`;
       let severity = "Moderate";
-      if (item.impact > 15) severity = "Critical";
-      else if (item.impact > 8) severity = "High";
+      if (item.impact > 3) severity = "Critical";
+      else if (item.impact > 1.5) severity = "High";
 
       let recommendedAction = "Digital Citation";
       if (severity === "Critical") recommendedAction = "Towing and Impound";
@@ -159,8 +159,8 @@ function App() {
       .map((item) => {
         const areaName = getBengaluruArea(item.lat, item.lng);
         let surcharge = 20;
-        if (item.impact > 15) surcharge = 50;
-        else if (item.impact > 8) surcharge = 35;
+        if (item.impact > 3) surcharge = 50;
+        else if (item.impact > 1.5) surcharge = 35;
         
         return {
           areaName,
@@ -183,9 +183,9 @@ function App() {
 
   // Get color based on target impact score
   const getColor = (impact) => {
-    if (impact > 15) return '#ef4444' // red-500
-    if (impact > 8) return '#f97316'  // orange-500
-    if (impact > 3) return '#eab308'  // yellow-500
+    if (impact > 3) return '#ef4444' // red-500
+    if (impact > 1.5) return '#f97316'  // orange-500
+    if (impact > 0.75) return '#eab308'  // yellow-500
     return '#3b82f6'                  // blue-500
   }
 
